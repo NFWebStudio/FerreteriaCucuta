@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cúcuta Ferretería | Los Hornos</title>
+  <meta name="description" content="Cúcuta Ferretería: herramientas, pinturas, electricidad, plomería, construcción y mucho más en Los Hornos." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --ink:#1b1a17;
+      --paper:#f4efe5;
+      --cream:#e9dfcf;
+      --orange:#ED7D31;
+      --orange-dark:#22297D;
+      --yellow:#ED7D31;
+      --steel:#56615e;
+      --white:#fffdf8;
+      --line:#d6c8b5;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:"DM Sans",sans-serif;
+      background:var(--paper);
+      color:var(--ink);
+      overflow-x:hidden;
+    }
+    a{text-decoration:none;color:inherit}
+    button,input,textarea,select{font:inherit}
+    img{width:100%;display:block;object-fit:cover}
+
+    .container{width:min(1220px,91%);margin:auto}
+    .tag{
+      display:inline-flex;align-items:center;gap:10px;
+      font-family:"Special Elite",serif;font-size:.72rem;
+      letter-spacing:1px;text-transform:uppercase;color:var(--orange);
+    }
+    .tag::before{content:"✦";font-size:.9rem}
+    .title{
+      font-family:"Bebas Neue",sans-serif;
+      font-size:clamp(3.2rem,6vw,6.5rem);
+      line-height:.88;
+      letter-spacing:1px;
+    }
+    .text{font-size:.96rem;line-height:1.85;color:#5c554c}
+
+    /* TOP BAR */
+    .topbar{
+      background:var(--ink);color:#f8f0e5;
+      padding:10px 0;font-size:.72rem;
+    }
+    .topbar-inner{
+      display:flex;justify-content:space-between;align-items:center;
+      gap:15px;flex-wrap:wrap;
+    }
+    .topbar span{color:#f3d89f}
+    .topbar-right{display:flex;gap:22px}
+
+    /* NAV */
+    nav{
+      background:var(--paper);
+      border-bottom:1px solid var(--line);
+      position:sticky;top:0;z-index:40;
+    }
+    .nav-inner{
+      min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:25px;
+    }
+    .logo{
+      display:flex;align-items:center;gap:11px;min-width:max-content;
+    }
+    .logo-img{
+      width: 170px;
+      max-height: 62px;
+      object-fit: contain;
+      object-position: left center;
+    }
+    .logo-mark{
+      width:43px;height:43px;background:var(--orange);color:white;
+      display:grid;place-items:center;font-size:1.55rem;
+      transform:rotate(-4deg);
+      box-shadow:4px 4px 0 var(--ink);
+    }
+    .logo-text{
+      font-family:"Bebas Neue",sans-serif;font-size:2.15rem;letter-spacing:1px;line-height:.8;
+    }
+    .logo-text small{
+      display:block;font-family:"DM Sans",sans-serif;font-size:.52rem;
+      font-weight:700;letter-spacing:2px;color:var(--orange);margin-top:5px;
+    }
+    .nav-links{display:flex;gap:24px;font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.7px}
+    .nav-links a:hover{color:var(--orange)}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+    .cart-btn,.nav-quote{
+      border:1px solid var(--ink);background:transparent;padding:11px 13px;
+      font-size:.68rem;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:.6px;
+    }
+    .cart-btn{position:relative}
+    .cart-count{
+      position:absolute;top:-8px;right:-7px;width:18px;height:18px;border-radius:50%;
+      display:grid;place-items:center;background:var(--orange);color:white;font-size:.62rem;
+    }
+    .nav-quote{background:var(--orange);color:white;border-color:var(--orange)}
+    .nav-quote:hover{background:var(--orange-dark)}
+
+    /* HERO */
+    .hero{
+      min-height:690px;position:relative;display:flex;align-items:center;overflow:hidden;
+      background:
+        linear-gradient(90deg,rgba(24,23,20,.9) 0%,rgba(24,23,20,.68) 44%,rgba(24,23,20,.12) 100%),
+        url("https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=2000&q=90") center/cover;
+      color:var(--white);
+    }
+    .hero::after{
+      content:"";position:absolute;inset:0;opacity:.18;pointer-events:none;
+      background-image:radial-gradient(#fff 1px,transparent 1px);
+      background-size:5px 5px;
+    }
+    .hero-content{position:relative;z-index:2;padding:100px 0;max-width:760px}
+    .hero .tag{color:#ED7D31}
+    .hero h1{
+      font-family:"Bebas Neue",sans-serif;font-size:clamp(4.6rem,10vw,10rem);
+      line-height:.76;letter-spacing:2px;margin:22px 0;
+    }
+    .hero h1 em{font-family:"Special Elite",serif;font-size:.38em;font-style:normal;color:#ED7D31;display:block;letter-spacing:0;transform:rotate(-2deg);margin-left:6px}
+    .hero p{max-width:520px;line-height:1.8;color:#ece4d7;font-size:1rem}
+    .hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
+    .btn{
+      padding:15px 21px;display:inline-flex;align-items:center;justify-content:center;
+      font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;transition:.25s;cursor:pointer;
+    }
+    .btn-orange{background:var(--orange);color:white;border:1px solid var(--orange)}
+    .btn-orange:hover{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+    .btn-light{border:1px solid rgba(255,255,255,.65);color:white}
+    .btn-light:hover{background:white;color:var(--ink)}
+    .hero-sticker{
+      position:absolute;z-index:2;right:7%;bottom:60px;width:190px;height:190px;border-radius:50%;
+      background:var(--yellow);color:var(--ink);display:grid;place-items:center;text-align:center;
+      transform:rotate(10deg);box-shadow:8px 8px 0 rgba(0,0,0,.25);
+      font-family:"Bebas Neue",sans-serif;font-size:1.55rem;line-height:.9;
+    }
+    .hero-sticker small{font-family:"DM Sans",sans-serif;font-size:.57rem;font-weight:700;display:block;letter-spacing:1px;margin-top:8px}
+
+    /* SEARCH */
+    .search-wrap{margin-top:-43px;position:relative;z-index:5}
+    .search-box{
+      background:var(--white);padding:18px;box-shadow:0 14px 35px rgba(50,35,18,.16);
+      display:grid;grid-template-columns:1fr auto;gap:12px;border:1px solid #e5d9ca;
+    }
+    .search-box input{
+      border:0;outline:0;background:#f6f1e8;padding:16px;font-size:.92rem;color:var(--ink)
+    }
+    .search-box button{border:0;background:var(--ink);color:white;padding:0 28px;font-size:.7rem;font-weight:700;text-transform:uppercase;cursor:pointer}
+
+    /* CATEGORIES */
+    .categories{padding:120px 0 110px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}
+    .section-head .text{max-width:410px}
+    .category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .category{
+      min-height:210px;padding:23px;position:relative;overflow:hidden;color:white;
+      display:flex;flex-direction:column;justify-content:end;cursor:pointer;
+      background:#333;
+    }
+    .category::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,13,10,.85),rgba(15,13,10,.04) 75%);z-index:1}
+    .category img{position:absolute;inset:0;height:100%;transition:.5s}
+    .category:hover img{transform:scale(1.08)}
+    .category > *:not(img){position:relative;z-index:2}
+    .category-icon{font-size:1.7rem;color:var(--yellow);margin-bottom:auto}
+    .category h3{font-family:"Bebas Neue",sans-serif;font-size:2.1rem;letter-spacing:.5px}
+    .category p{font-size:.7rem;color:#e9dfcf;margin-top:5px}
+    .category:nth-child(1){grid-column:span 2}
+    .category:nth-child(1),.category:nth-child(2){min-height:285px}
+
+    /* PRODUCTS */
+    .products{background:var(--cream);padding:115px 0}
+    .filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0}
+    .filter{
+      background:transparent;border:1px solid #bba990;padding:10px 13px;
+      cursor:pointer;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.6px;
+    }
+    .filter.active,.filter:hover{background:var(--ink);color:white;border-color:var(--ink)}
+    .products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+    .product{
+      background:var(--white);padding:14px;position:relative;transition:.25s;
+      border:1px solid rgba(120,90,55,.08);
+    }
+    .product:hover{transform:translateY(-5px);box-shadow:0 12px 25px rgba(55,35,15,.12)}
+    .product-image{height:190px;background:#eee5d8;overflow:hidden}
+    .product-image img{height:100%;transition:.4s}.product:hover img{transform:scale(1.06)}
+    .product-label{
+      position:absolute;top:25px;left:25px;background:var(--orange);color:white;
+      font-size:.57rem;font-weight:700;letter-spacing:1px;padding:6px 8px;text-transform:uppercase;
+    }
+    .product-category{font-size:.62rem;color:var(--orange);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-top:15px}
+    .product h3{font-family:"Bebas Neue",sans-serif;font-size:1.55rem;letter-spacing:.4px;margin:4px 0 12px}
+    .product-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .stock{font-size:.62rem;color:#56714f;font-weight:700}
+    .add-cart{border:0;background:var(--ink);color:white;padding:9px 10px;cursor:pointer;font-size:.63rem;font-weight:700;text-transform:uppercase}
+    .add-cart:hover{background:var(--orange)}
+
+    /* BANNER */
+    .delivery{padding:100px 0;background:var(--ink);color:white;position:relative;overflow:hidden}
+    .delivery::after{
+      content:"HERRAMIENTAS";position:absolute;right:-35px;bottom:-62px;font-family:"Bebas Neue";
+      font-size:11rem;color:rgba(255,255,255,.04);letter-spacing:5px;
+    }
+    .delivery-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center;position:relative;z-index:1}
+    .delivery .title{color:#fff}.delivery .text{color:#cfc5b8;max-width:540px}
+    .delivery-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .delivery-card{padding:22px;background:#292722;border:1px solid rgba(255,255,255,.1)}
+    .delivery-card strong{font-family:"Bebas Neue";font-size:2rem;color:var(--yellow);display:block}
+    .delivery-card span{font-size:.72rem;line-height:1.5;color:#ddd2c2}
+
+    /* QUOTE */
+    .quote{padding:120px 0}
+    .quote-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:85px}
+    .quote-side{background:var(--orange);padding:42px;color:white;position:relative}
+    .quote-side h3{font-family:"Bebas Neue";font-size:3.2rem;line-height:.85}
+    .quote-side p{font-size:.82rem;line-height:1.75;margin-top:20px;color:#fff0e8}
+    .quote-side .big-symbol{font-size:8rem;position:absolute;bottom:-27px;right:17px;color:rgba(255,255,255,.14)}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .form-grid input,.form-grid select,.form-grid textarea{
+      width:100%;border:1px solid var(--line);background:var(--white);padding:15px;outline:none;font-size:.8rem
+    }
+    .form-grid textarea{height:120px;resize:none}
+    .full{grid-column:span 2}
+    .file-label{
+      border:1px dashed #bcae9d;padding:14px;display:block;background:#faf6ee;
+      font-size:.75rem;color:#665e55;cursor:pointer;
+    }
+    .file-label input{display:none}
+    .form-grid .btn{border:0;width:100%}
+
+    /* LOCATION */
+    .location{background:#d9cab7;padding:110px 0}
+    .location-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+    .location-card{background:var(--white);padding:38px}
+    .location-card h3{font-family:"Bebas Neue";font-size:3.1rem;line-height:.9}
+    .location-card p{font-size:.85rem;line-height:1.75;margin:20px 0}
+    .info-row{border-top:1px solid var(--line);padding:15px 0;font-size:.8rem}
+    .info-row b{display:block;text-transform:uppercase;font-size:.62rem;letter-spacing:1px;color:var(--orange);margin-bottom:5px}
+    .map{
+      min-height:450px;background:
+      linear-gradient(rgba(25,23,19,.18),rgba(25,23,19,.18)),
+      url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80") center/cover;
+      position:relative;
+    }
+    .map-pin{
+      position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+      width:82px;height:82px;border-radius:50%;background:var(--orange);border:5px solid var(--white);
+      display:grid;place-items:center;color:white;font-size:1.8rem;box-shadow:0 6px 15px rgba(0,0,0,.28)
+    }
+
+    footer{background:#11100e;color:#cfc4b5;padding:45px 0 25px}
+    .footer-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:35px;border-bottom:1px solid rgba(255,255,255,.12)}
+    .footer-logo{font-family:"Bebas Neue";font-size:3rem;color:white}
+    .footer-logo span{color:var(--orange)}
+    .footer-contact{font-size:.76rem;line-height:2}
+    .footer-bottom{padding-top:20px;font-size:.65rem;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+
+    .whatsapp{
+      position:fixed;bottom:22px;right:22px;z-index:100;width:58px;height:58px;border-radius:50%;
+      background:#25d366;color:white;display:grid;place-items:center;font-size:1.55rem;
+      box-shadow:0 7px 20px rgba(0,0,0,.25)
+    }
+
+    /* CART */
+    .cart-panel{
+      position:fixed;z-index:200;right:-420px;top:0;width:min(390px,100%);height:100vh;
+      background:var(--white);box-shadow:-10px 0 30px rgba(0,0,0,.18);transition:.35s;padding:25px;
+      display:flex;flex-direction:column;
+    }
+    .cart-panel.open{right:0}
+    .cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:17px}
+    .cart-head h2{font-family:"Bebas Neue";font-size:2.3rem}
+    .close-cart{border:0;background:none;font-size:1.5rem;cursor:pointer}
+    .cart-items{flex:1;overflow:auto;padding:16px 0}
+    .cart-empty{font-size:.85rem;color:#756b60;padding:20px 0}
+    .cart-item{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #eee3d7;padding:13px 0;font-size:.78rem}
+    .cart-item b{display:block;font-family:"Bebas Neue";font-size:1.2rem}
+    .remove{border:0;background:none;color:var(--orange);cursor:pointer;font-size:.68rem}
+    .cart-footer{border-top:1px solid var(--line);padding-top:15px}
+    .cart-footer p{font-size:.75rem;margin-bottom:13px;color:#665d54}
+    .cart-footer .btn{width:100%;border:0}
+
+    @media(max-width:950px){
+      .nav-links{display:none}
+      .category-grid,.products-grid{grid-template-columns:repeat(2,1fr)}
+      .delivery-grid,.quote-grid,.location-grid{grid-template-columns:1fr;gap:40px}
+      .hero-sticker{display:none}
+    }
+    @media(max-width:570px){
+      .topbar-right{display:none}
+      .nav-quote{display:none}
+      .logo-text{font-size:1.8rem}
+      .hero{min-height:620px}
+      .category-grid,.products-grid{grid-template-columns:1fr}
+      .category:nth-child(1){grid-column:span 1}
+      .section-head{display:block}.section-head .text{margin-top:20px}
+      .search-box{grid-template-columns:1fr}.search-box button{padding:15px}
+      .form-grid{grid-template-columns:1fr}.full{grid-column:span 1}
+      .delivery-cards{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+
+<body>
+
+  <a class="whatsapp" target="_blank" href="https://wa.me/542214560722?text=Hola%20C%C3%BAcuta%2C%20quiero%20hacer%20una%20consulta." aria-label="WhatsApp">✆</a>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div>FERRETERÍA CÚCUTA · <span>LOS HORNOS, BUENOS AIRES</span></div>
+      <div class="topbar-right">
+        <div>LUN A SÁB: 08:30 A 18:00</div>
+        <div>DOM: 09:00 A 13:00</div>
+        <div>☎ 0221 456-0722</div>
+      </div>
+    </div>
+  </div>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="#inicio" class="logo">
+        <img src="Logo2.png " alt="Logo Ferretería Cúcuta" class="logo-img">
+        <div class="logo-mark">⚒</div>
+        <div class="logo-text">CÚCUTA<small>FERRETERÍA · HERRAMIENTAS · HOGAR</small></div>
+      </a>
+
+      <div class="nav-links">
+        <a href="#rubros">Rubros</a>
+        <a href="#destacados">Destacados</a>
+        <a href="#presupuesto">Presupuesto</a>
+        <a href="#ubicacion">Ubicación</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="cart-btn" onclick="toggleCart()">Lista <span class="cart-count" id="cartCount">0</span></button>
+        <a href="#presupuesto" class="nav-quote">Pedir presupuesto</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="inicio">
+    <div class="container hero-content">
+      <div class="tag">Ferretería de confianza en Los Hornos</div>
+      <h1>TODO PARA<br>TU <em>obra, arreglo y hogar.</em></h1>
+      <p>Herramientas, materiales, pinturas y soluciones para profesionales, obras y cada proyecto que tengas en mente.</p>
+      <div class="hero-buttons">
+        <a href="#rubros" class="btn btn-orange">Ver todos los rubros</a>
+        <a href="#presupuesto" class="btn btn-light">Pedir presupuesto</a>
+      </div>
+    </div>
+    <div class="hero-sticker">ATENCIÓN<br>QUE SUMA<small>TE ASESORAMOS PARA ENCONTRAR LO QUE NECESITÁS</small></div>
+  </header>
+
+  <section class="search-wrap container">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="¿Qué estás buscando? Ej: taladro, pintura, llave, cable..." onkeyup="searchProducts()">
+      <button onclick="searchProducts()">Buscar productos →</button>
+    </div>
+  </section>
+
+  <main>
+    <section class="categories container" id="rubros">
+      <div class="section-head">
+        <div>
+          <div class="tag">Todo ordenado, fácil de encontrar</div>
+          <h2 class="title">Encontrá lo que necesitás.</h2>
+        </div>
+        <p class="text">Elegí un rubro y consultá por stock, marcas, alternativas y precios actualizados.</p>
+      </div>
+
+      <div class="category-grid">
+        <a href="#destacados" class="category" data-category="herramientas">
+          <img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=1000&q=85" alt="Herramientas">
+          <div class="category-icon">⚒</div><h3>Herramientas</h3><p>Manuales, eléctricas y accesorios</p>
+        </a>
+        <a href="#destacados" class="category" data-category="pinturas">
+          <img src="https://images.unsplash.com/photo-1562259949-a4e2a0c8e7c7?auto=format&fit=crop&w=900&q=85" alt="Pinturas">
+          <div class="category-icon">▰</div><h3>Pinturas</h3><p>Color, rodillos y accesorios</p>
+        </a>
+        <a href="#destacados" class="category" data-category="electricidad">
+          <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=900&q=85" alt="Electricidad">
+          <div class="category-icon">ϟ</div><h3>Electricidad</h3><p>Cables, iluminación y más</p>
+        </a>
+        <a href="#destacados" class="category" data-category="plomeria">
+          <img src="https://images.unsplash.com/photo-1581244277943-fe4a9c777189?auto=format&fit=crop&w=900&q=85" alt="Plomería">
+          <div class="category-icon">⌁</div><h3>Plomería</h3><p>Conexiones, caños y sanitarios</p>
+        </a>
+        <a href="#destacados" class="category" data-category="fijaciones">
+          <img src="https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?auto=format&fit=crop&w=900&q=85" alt="Tornillos y fijaciones">
+          <div class="category-icon">✦</div><h3>Fijaciones</h3><p>Tornillos, clavos y tarugos</p>
+        </a>
+        <a href="#destacados" class="category" data-category="seguridad">
+          <img src="https://images.unsplash.com/photo-1586864387789-628af9feed72?auto=format&fit=crop&w=900&q=85" alt="Seguridad laboral">
+          <div class="category-icon">◈</div><h3>Seguridad</h3><p>Protección para cada trabajo</p>
+        </a>
+        <a href="#destacados" class="category" data-category="construccion">
+          <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=85" alt="Construcción">
+          <div class="category-icon">▣</div><h3>Construcción</h3><p>Materiales para obra y hogar</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="products" id="destacados">
+      <div class="container">
+        <div class="tag">Catálogo de ejemplo</div>
+        <h2 class="title">Productos destacados</h2>
+
+        <div class="filter-bar">
+          <button class="filter active" onclick="filterProducts('todos',this)">Todos</button>
+          <button class="filter" onclick="filterProducts('herramientas',this)">Herramientas</button>
+          <button class="filter" onclick="filterProducts('pinturas',this)">Pinturas</button>
+          <button class="filter" onclick="filterProducts('electricidad',this)">Electricidad</button>
+          <button class="filter" onclick="filterProducts('plomeria',this)">Plomería</button>
+          <button class="filter" onclick="filterProducts('fijaciones',this)">Fijaciones</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+          <article class="product" data-category="herramientas" data-name="Taladro percutor profesional">
+            <div class="product-image"><img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=700&q=85" alt="Taladro"></div>
+            <span class="product-label">Destacado</span>
+            <div class="product-category">Herramientas eléctricas</div>
+            <h3>Taladro percutor</h3>
+            <div class="product-bottom"><span class="stock">Consultar stock</span><button class="add-cart" onclick="addToCart('Taladro percutor')">+ Lista</button></div>
+          </article>
+
+          <article class="product" data-category="pinturas" data-name="Pintura látex interior exterior">
+            <div class="product-image"><img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=700&q=85" alt="Pintura"></div>
+            <div class="product-category">Pinturas</div>
+            <h3>Látex interior / exterior</h3>
+            <div class="product-bottom"><span class="stock">Varios colores</span><button class="add-cart" onclick="addToCart('Pintura Látex')">+ Lista</button></div>
+          </article>
+
+          <article class="product" data-category="electricidad" data-name="Cable eléctrico iluminación">
+            <div class="product-image"><img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=700&q=85" alt="Electricidad"></div>
+            <div class="product-category">Electricidad</div>
+            <h3>Cables e iluminación</h3>
+            <div class="product-bottom"><span class="stock">Consultar medidas</span><button class="add-cart" onclick="addToCart('Cables e iluminación')">+ Lista</button></div>
+          </article>
+
+          <article class="product" data-category="plomeria" data-name="Kit conexiones plomería">
+            <div class="product-image"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=700&q=85" alt="Plomería"></div>
+            <div class="product-category">Plomería</div>
+            <h3>Conexiones y caños</h3>
+            <div class="product-bottom"><span class="stock">Para cada instalación</span><button class="add-cart" onclick="addToCart('Conexiones y caños')">+ Lista</button></div>
+          </article>
+
+          <article class="product" data-category="fijaciones" data-name="Tornillos tarugos clavos fijaciones">
+            <div class="product-image"><img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=700&q=85" alt="Tornillos"></div>
+            <div class="product-category">Fijaciones</div>
+            <h3>Tornillos y tarugos</h3>
+            <div class="product-bottom"><span class="stock">Por unidad y cantidad</span><button class="add-cart" onclick="addToCart('Tornillos y tarugos')">+ Lista</button></div>
+          </article>
+
+          <article class="product" data-category="herramientas" data-name="Juego llaves herramientas manuales">
+            <div class="product-image"><img src="https://images.unsplash.com/photo-1581147036324-c1c2b2b9c62b?auto=format&fit=crop&w=700&q=85" alt="Llaves herramientas"></div>
+            <span class="product-label">Nuevo</span>
+            <div class="product-category">Herramientas manuales</div>
+            <h3>Llaves y accesorios</h3>
+            <div class="product-bottom"><span class="stock">Consultar modelos</span><button class="add-cart" onclick="addToCart('Llaves y accesorios')">+ Lista</button></div>
+          </article>
+
+          <article class="product" data-category="seguridad" data-name="Guantes seguridad protección laboral">
+            <div class="product-image"><img src="https://images.unsplash.com/photo-1586864387789-628af9feed72?auto=format&fit=crop&w=700&q=85" alt="Guantes seguridad"></div>
+            <div class="product-category">Seguridad</div>
+            <h3>Guantes de protección</h3>
+            <div class="product-bottom"><span class="stock">Varios tipos</span><button class="add-cart" onclick="addToCart('Guantes de protección')">+ Lista</button></div>
+          </article>
+
+          <article class="product" data-category="construccion" data-name="Adhesivos siliconas selladores construcción">
+            <div class="product-image"><img src="https://images.unsplash.com/photo-1562259949-a4e2a0c8e7c7?auto=format&fit=crop&w=700&q=85" alt="Selladores"></div>
+            <div class="product-category">Construcción</div>
+            <h3>Adhesivos y selladores</h3>
+            <div class="product-bottom"><span class="stock">Para obra y hogar</span><button class="add-cart" onclick="addToCart('Adhesivos y selladores')">+ Lista</button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="delivery">
+      <div class="container delivery-grid">
+        <div>
+          <div class="tag">Consultá por envíos</div>
+          <h2 class="title">LO QUE NECESITÁS, MÁS CERCA.</h2>
+          <p class="text">¿No podés acercarte? Consultanos por entrega a domicilio, zonas disponibles, tiempos y costo de envío antes de confirmar tu compra.</p>
+          <a target="_blank" href="https://wa.me/542214560722?text=Hola%20C%C3%BAcuta%2C%20quiero%20consultar%20por%20env%C3%ADos%20a%20domicilio." class="btn btn-orange" style="margin-top:25px">Consultar envío</a>
+        </div>
+        <div class="delivery-cards">
+          <div class="delivery-card"><strong>01</strong><span>Mandanos tu lista de materiales o una foto por WhatsApp.</span></div>
+          <div class="delivery-card"><strong>02</strong><span>Te confirmamos stock, alternativas y presupuesto.</span></div>
+          <div class="delivery-card"><strong>03</strong><span>Coordinamos retiro en el local o entrega a domicilio.</span></div>
+          <div class="delivery-card"><strong>04</strong><span>Soluciones rápidas para obras, profesionales y hogar.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote container" id="presupuesto">
+      <div class="quote-grid">
+        <div class="quote-side">
+          <div class="tag" style="color:#fff2cc">Presupuesto rápido</div>
+          <h3>CONTANOS QUÉ NECESITÁS.</h3>
+          <p>Podés escribir una lista, consultar por un producto o adjuntar una foto. El formulario prepara el mensaje para enviarlo directamente por WhatsApp.</p>
+          <div class="big-symbol">⚒</div>
+        </div>
+
+        <div>
+          <div class="tag">Atención personalizada</div>
+          <h2 class="title" style="font-size:4.2rem;margin:12px 0 26px">PEDÍ TU PRESUPUESTO</h2>
+
+          <form class="form-grid" id="quoteForm">
+            <input id="qname" type="text" placeholder="Nombre completo" required>
+            <input id="qphone" type="tel" placeholder="Teléfono / WhatsApp" required>
+            <select id="qcategory" required>
+              <option value="">¿Qué rubro necesitás?</option>
+              <option>Herramientas</option>
+              <option>Pinturas</option>
+              <option>Electricidad</option>
+              <option>Plomería</option>
+              <option>Fijaciones</option>
+              <option>Construcción</option>
+              <option>Seguridad laboral</option>
+              <option>Otro</option>
+            </select>
+            <input id="qproduct" type="text" placeholder="Producto o material">
+            <textarea class="full" id="qmessage" placeholder="Escribí tu lista de materiales o consulta..."></textarea>
+            <label class="file-label full">📎 Adjuntar foto de referencia (solo visual en esta demo)<input type="file"></label>
+            <button class="btn btn-orange full" type="submit">Enviar consulta por WhatsApp →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="location" id="ubicacion">
+      <div class="container location-grid">
+        <div class="location-card">
+          <div class="tag">Vení a visitarnos</div>
+          <h3>ESTAMOS EN LOS HORNOS.</h3>
+          <p>Tu ferretería de barrio para resolver compras rápidas, conseguir materiales y recibir asesoramiento.</p>
+
+          <div class="info-row"><b>Dirección</b>Calle 62 2049, Centro, Los Hornos, Buenos Aires</div>
+          <div class="info-row"><b>Teléfono</b><a href="tel:+542214560722">0221 456-0722</a></div>
+          <div class="info-row"><b>Horarios</b>Lunes a sábado: 08:30 a 18:00<br>Domingos: 09:00 a 13:00</div>
+
+          <a target="_blank" class="btn btn-orange" style="margin-top:23px" href="https://www.google.com/maps/search/?api=1&query=Calle+62+2049+Los+Hornos+Buenos+Aires">Cómo llegar →</a>
+        </div>
+
+        <div class="map">
+          <div class="map-pin">⌖</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-top">
+      <div>
+        <div class="footer-logo">CÚ<span>CUTA</span></div>
+        <p style="font-size:.72rem;margin-top:8px">FERRETERÍA · HERRAMIENTAS · HOGAR</p>
+      </div>
+      <div class="footer-contact">
+        Calle 62 2049, Centro, Los Hornos<br>
+        0221 456-0722<br>
+        Lunes a sábado de 08:30 a 18:00
+      </div>
+      <a class="btn btn-orange" target="_blank" href="https://wa.me/542214560722?text=Hola%20C%C3%BAcuta%2C%20quiero%20hacer%20una%20consulta.">Hablar por WhatsApp</a>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Ferretería Cúcuta · Los Hornos</span>
+      <span>Web diseñada para simplificar tus compras.</span>
+    </div>
+  </footer>
+
+  <aside class="cart-panel" id="cartPanel">
+    <div class="cart-head">
+      <h2>Mi lista</h2>
+      <button class="close-cart" onclick="toggleCart()">×</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="cart-empty">Todavía no agregaste productos. Armá tu lista y consultá todo junto por WhatsApp.</p>
+    </div>
+    <div class="cart-footer">
+      <p>La lista se envía como consulta. Así Cúcuta confirma stock y precio actualizado.</p>
+      <button class="btn btn-orange" onclick="sendCart()">Consultar mi lista por WhatsApp</button>
+    </div>
+  </aside>
+
+  <script>
+    let cart = [];
+
+    function toggleCart(){
+      document.getElementById("cartPanel").classList.toggle("open");
+    }
+
+    function addToCart(product){
+      cart.push(product);
+      renderCart();
+      document.getElementById("cartPanel").classList.add("open");
+    }
+
+    function removeFromCart(index){
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function renderCart(){
+      const items = document.getElementById("cartItems");
+      const count = document.getElementById("cartCount");
+      count.textContent = cart.length;
+
+      if(cart.length === 0){
+        items.innerHTML = '<p class="cart-empty">Todavía no agregaste productos. Armá tu lista y consultá todo junto por WhatsApp.</p>';
+        return;
+      }
+
+      items.innerHTML = cart.map((item,index)=>`
+        <div class="cart-item">
+          <div><b>${item}</b><span>Consultar stock y precio</span></div>
+          <button class="remove" onclick="removeFromCart(${index})">Eliminar</button>
+        </div>
+      `).join("");
+    }
+
+    function sendCart(){
+      if(cart.length === 0){
+        alert("Agregá al menos un producto a tu lista.");
+        return;
+      }
+      const list = cart.map((item,i)=>`${i+1}. ${item}`).join("\\n");
+      const text = `Hola Cúcuta, quiero consultar stock y precio de estos productos:\\n\\n${list}`;
+      window.open(`https://wa.me/542214560722?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    function filterProducts(category, button){
+      document.querySelectorAll(".filter").forEach(btn => btn.classList.remove("active"));
+      button.classList.add("active");
+
+      document.querySelectorAll(".product").forEach(product => {
+        const match = category === "todos" || product.dataset.category === category;
+        product.style.display = match ? "block" : "none";
+      });
+    }
+
+    function searchProducts(){
+      const search = document.getElementById("searchInput").value.toLowerCase().trim();
+      const products = document.querySelectorAll(".product");
+      let found = false;
+
+      products.forEach(product => {
+        const content = (product.dataset.name + " " + product.dataset.category + " " + product.innerText).toLowerCase();
+        const match = content.includes(search);
+        product.style.display = match ? "block" : "none";
+        if(match) found = true;
+      });
+
+      document.querySelectorAll(".filter").forEach(btn => btn.classList.remove("active"));
+      document.querySelector(".filter").classList.add("active");
+
+      if(search && !found){
+        alert("No encontramos ese producto en el catálogo de ejemplo. Podés consultarlo igual por WhatsApp.");
+      }
+    }
+
+    document.getElementById("quoteForm").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const name = document.getElementById("qname").value;
+      const phone = document.getElementById("qphone").value;
+      const category = document.getElementById("qcategory").value;
+      const product = document.getElementById("qproduct").value;
+      const message = document.getElementById("qmessage").value;
+
+      const text = `Hola Cúcuta, quiero pedir un presupuesto.
+
+Nombre: ${name}
+Teléfono: ${phone}
+Rubro: ${category}
+Producto/material: ${product}
+Consulta/lista: ${message}`;
+
+      window.open(`https://wa.me/542214560722?text=${encodeURIComponent(text)}`, "_blank");
+    });
+
+    document.querySelectorAll(".category").forEach(card => {
+      card.addEventListener("click", () => {
+        const category = card.dataset.category;
+        setTimeout(() => {
+          const button = [...document.querySelectorAll(".filter")].find(btn =>
+            btn.textContent.toLowerCase().includes(category === "herramientas" ? "herramientas" : category)
+          );
+          if(button) filterProducts(category, button);
+        }, 300);
+      });
+    });
+  </script>
+</body>
+</html>
